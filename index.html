@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synapse — Student Mental Health & Daily Wellness Companion</title>
+
+  <!-- React & ReactDOM UMD -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone for in-browser JSX compilation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --lav: #E8E4F5;
+      --lav-mid: #C5B8E8;
+      --lav-deep: #9B87D4;
+      --lav-dark: #6B54B5;
+      --lav-xdark: #4A3580;
+      --blue-soft: #D6E8F5;
+      --blue-mid: #A8CCE8;
+      --mint: #D4EFE5;
+      --mint-mid: #5CAD8A;
+      --peach: #FFE8D6;
+      --yellow: #FFF3C4;
+      --red-soft: #FFE0E0;
+      --white: #FFFFFF;
+      --surface: #F5F3FC;
+      --surface2: #EFEBF7;
+      --surface3: #E6E0F2;
+      --border: rgba(107, 84, 181, 0.18);
+      --border2: rgba(107, 84, 181, 0.32);
+      --txt1: #1C1333;
+      --txt2: #4A3E6B;
+      --txt3: #7A6F9B;
+      --sh-sm: 0 2px 12px rgba(107, 84, 181, 0.08);
+      --sh-md: 0 6px 24px rgba(107, 84, 181, 0.12);
+      --sh-lg: 0 12px 48px rgba(107, 84, 181, 0.18);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --fn-d: 'Syne', sans-serif;
+      --fn-b: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--fn-b);
+      background: var(--surface);
+      color: var(--txt1);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container & Widescreen Grid */
+    .app-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 24px 20px 100px;
+      box-sizing: border-box;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+
+    .grid-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .card {
+      background: #FFFFFF !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--sh-sm) !important;
+      border-radius: var(--r-md);
+      transition: all 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border2) !important;
+      box-shadow: var(--sh-md) !important;
+    }
+
+    .inp {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--txt1);
+      font-family: var(--fn-b);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .inp:focus {
+      border-color: var(--lav-dark);
+      box-shadow: 0 0 0 3px rgba(107, 84, 181, 0.15);
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--fn-b);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--lav-dark);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--lav-xdark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--lav-xdark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface3);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.88);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.03);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.85);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 15px rgba(107, 84, 181, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(107, 84, 181, 0.8);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-12px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .anim-fade-up {
+      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-pulse-ring {
+      animation: pulseRing 4s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--lav-mid);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback } = React;
+
+    /* ── Account Storage & DB Layer ── */
+    const STORAGE_KEY = "synapse_db_v3";
+    const ACCOUNTS_KEY = "synapse_accounts_v2";
+
+    const getAccounts = () => {
+      try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}; }
+      catch { return {}; }
+    };
+
+    const saveAccount = (username, password, name, goal, avatar = "💜") => {
+      const accounts = getAccounts();
+      const key = username.trim().toLowerCase();
+      accounts[key] = {
+        username: username.trim(),
+        name: name.trim() || username.trim(),
+        password: password,
+        goal: goal || "stress",
+        avatar: avatar,
+        createdAt: Date.now()
+      };
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    };
+
+    const authenticateUser = (username, password) => {
+      const accounts = getAccounts();
+      const key = username.trim().toLowerCase();
+      const user = accounts[key];
+      if (!user) return { success: false, error: "Account not found. Please Sign Up first!" };
+      if (user.password !== password) return { success: false, error: "Incorrect password. Please try again." };
+      return { success: true, user };
+    };
+
+    const getDB = () => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch { return {}; }
+    };
+    const saveDB = (db) => localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+    const getUser = (username) => {
+      const db = getDB();
+      return db[username] || { streak: 1, lastActive: Date.now(), moodLogs: [], sleepLogs: [], journalLogs: [], chatHistory: [] };
+    };
+
+    const updateUser = (username, updater) => {
+      const db = getDB();
+      const u = getUser(username);
+      updater(u);
+      db[username] = u;
+      saveDB(db);
+    };
+
+    const saveMood = (username, mood, note = "") => {
+      updateUser(username, u => {
+        u.moodLogs.push({ id: Date.now(), mood, note, date: new Date().toLocaleDateString(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), ts: Date.now() });
+      });
+    };
+
+    const saveSleep = (username, hours, quality = "Good") => {
+      updateUser(username, u => {
+        u.sleepLogs.push({ id: Date.now(), hours, quality, date: new Date().toLocaleDateString(), ts: Date.now() });
+      });
+    };
+
+    const saveJournal = (username, title, text, prompt = "") => {
+      updateUser(username, u => {
+        u.journalLogs.push({ id: Date.now(), title, text, prompt, date: new Date().toLocaleDateString(), ts: Date.now() });
+      });
+    };
+
+    const detectEmotion = (text) => {
+      const t = text.toLowerCase();
+      if (/(suicide|kill myself|end my life|want to die|self harm|end it all)/.test(t)) return "crisis";
+      if (/(anxious|panic|scared|worried|nervous|spinning|overwhelmed)/.test(t)) return "anxiety";
+      if (/(sad|depressed|crying|lonely|empty|hopeless|heavy)/.test(t)) return "sadness";
+      if (/(exam|study|test|school|grades|assignment|homework)/.test(t)) return "study";
+      if (/(sleep|tired|exhausted|insomnia|can't sleep|drained)/.test(t)) return "sleep";
+      if (/(angry|frustrated|mad|pissed|annoyed|furious)/.test(t)) return "anger";
+      if (/(happy|great|good|excited|amazing|awesome|grateful)/.test(t)) return "positive";
+      return "general";
+    };
+
+    /* ── Robust Multi-Model Gemini API Engine ── */
+    const callGeminiAPI = async (apiKey, userText, chatHistory, emotion, username) => {
+      const models = ["gemini-1.5-flash", "gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-pro"];
+      const systemPrompt = `You are Synapse AI, a deeply empathetic, warm, and supportive mental health companion designed for students and young adults.
+User's name: ${username || "Friend"}
+Current detected emotional state: ${emotion}
+
+Guidelines:
+1. Be warm, validating, non-judgmental, and gentle.
+2. Keep responses concise (2-4 sentences or short bullet points) so it feels like a natural text message, not an essay.
+3. If the user mentions self-harm, suicide, or crisis, express care and immediately recommend calling helpline numbers: iCall(9152987821) or AASRA(9820466627).
+4. Offer small, actionable coping strategies (e.g. 4-7-8 breathing, 5-4-3-2-1 grounding, Pomodoro breaks).
+5. Never diagnose medical conditions or pretend to replace professional therapy.`;
+
+      const contents = chatHistory.slice(-10).map(m => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.text }]
+      }));
+
+      if (!contents.length || contents[contents.length - 1].parts[0].text !== userText) {
+        contents.push({ role: "user", parts: [{ text: userText }] });
+      }
+
+      let lastErrStr = "";
+
+      for (const model of models) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey.trim()}`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: contents,
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              generationConfig: { maxOutputTokens: 350, temperature: 0.7 }
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              return { text, microAction: emotion === "crisis" ? "iCall: 9152987821 | AASRA: 9820466627" : null, modelUsed: model };
+            }
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            lastErrStr = errData.error?.message || `HTTP Error ${res.status}`;
+          }
+        } catch (err) {
+          lastErrStr = err.message || "Network request failed";
+        }
+      }
+
+      throw new Error(lastErrStr || "Could not connect to Gemini API.");
+    };
+
+    /* ── Live Gemini API Key Tester ── */
+    const testGeminiAPIKey = async (apiKey) => {
+      if (!apiKey || !apiKey.trim()) return { ok: false, error: "Please enter an API Key first." };
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey.trim()}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: "Hello" }] }],
+            generationConfig: { maxOutputTokens: 10 }
+          })
+        });
+        if (res.ok) {
+          return { ok: true, message: "✅ API Key Valid! Connected to Gemini API." };
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          return { ok: false, error: errData.error?.message || `API error (${res.status})` };
+        }
+      } catch (err) {
+        return { ok: false, error: err.message || "Network error while validating key." };
+      }
+    };
+
+    /* ── Local Synapse AI Engine ── */
+    const generateSynapseAIResponse = (text, emotion, username) => {
+      const t = text.toLowerCase();
+      if (emotion === "crisis") {
+        return {
+          text: `I'm so glad you reached out right now 💜. You don't have to carry this heavy weight alone. Your life is valuable and compassionate people are ready to listen 24/7 without judgment.
+
+Helplines:
+📞 iCall: 9152987821
+📞 Vandrevala: 1860-2662-345
+📞 AASRA: 9820466627`,
+          microAction: "iCall: 9152987821 | AASRA: 9820466627 (Available 24/7)"
+        };
+      }
+      if (emotion === "anxiety") {
+        return {
+          text: `I hear you, and I can feel how overwhelming things are right now 🌿. Let's do a quick reset:
+1. Inhale for 4 seconds...
+2. Hold for 4 seconds...
+3. Exhale slowly for 6 seconds.
+
+Would you like to open the Calm Space for a guided breathing exercise?`,
+          microAction: "Try 4-7-8 Breathing in the Calm tab"
+        };
+      }
+      if (emotion === "sadness") {
+        return {
+          text: "I'm so sorry you're feeling down today 💙. It's completely valid to feel this way, and you don't have to pretend to be okay when you're not. What's one small comfort you can give yourself right now?",
+          microAction: "Be extra gentle with yourself today."
+        };
+      }
+      if (emotion === "study") {
+        return {
+          text: "Exam and study pressure can feel so intense 📚! Remember your worth is never defined by a test score. Try 25-minute Pomodoro focus blocks with 5-minute movement breaks!",
+          microAction: "Turn on Focus Mode in top bar for study timers"
+        };
+      }
+      if (emotion === "sleep") {
+        return {
+          text: "Rest is essential maintenance 🌙. Focus on resting your body comfortably without putting pressure on sleep. Try dimming your screen and logging bedtime in Sleep Tracker.",
+          microAction: "Log bedtime in Sleep Tracker tab"
+        };
+      }
+      return {
+        text: "Thank you for sharing that with me 💜. It takes self-awareness to open up. I'm here whenever you want to talk or reflect. How has the rest of your day been?",
+        microAction: null
+      };
+    };
+
+    /* ── Auth Component (Sign In & Sign Up) ── */
+    const AuthScreen = ({ onLogin }) => {
+      const [mode, setMode] = useState("signin");
+      const [username, setUsername] = useState("");
+      const [password, setPassword] = useState("");
+      const [name, setName] = useState("");
+      const [confirmPass, setConfirmPass] = useState("");
+      const [goal, setGoal] = useState("stress");
+      const [avatar, setAvatar] = useState("💜");
+      const [error, setError] = useState("");
+      const [successMsg, setSuccessMsg] = useState("");
+
+      const AVATARS = ["💜", "⚡", "🌿", "📚", "🌙", "🐱", "🌸", "🎨"];
+
+      const handleSignIn = (e) => {
+        e.preventDefault();
+        setError("");
+        setSuccessMsg("");
+
+        if (!username.trim() || !password) {
+          setError("Please enter both username and password.");
+          return;
+        }
+
+        const res = authenticateUser(username.trim(), password);
+        if (!res.success) {
+          setError(res.error);
+          return;
+        }
+
+        setSuccessMsg("Welcome back, " + (res.user.name || res.user.username) + "! ✨");
+        localStorage.setItem("synapse_user", res.user.username);
+        setTimeout(() => onLogin(res.user.username), 600);
+      };
+
+      const handleSignUp = (e) => {
+        e.preventDefault();
+        setError("");
+        setSuccessMsg("");
+
+        if (!username.trim() || !password) {
+          setError("Username and password are required.");
+          return;
+        }
+
+        if (password !== confirmPass) {
+          setError("Passwords do not match!");
+          return;
+        }
+
+        const existing = getAccounts()[username.trim().toLowerCase()];
+        if (existing) {
+          setError("Username '" + username.trim() + "' is already registered. Please Sign In!");
+          return;
+        }
+
+        saveAccount(username.trim(), password, name || username.trim(), goal, avatar);
+        localStorage.setItem("synapse_user", username.trim());
+        localStorage.setItem("synapse_goal", goal);
+        setSuccessMsg("Account created successfully! Welcome to Synapse ✨");
+        setTimeout(() => onLogin(username.trim()), 600);
+      };
+
+      const handleGuestLogin = () => {
+        const guestName = "Guest_" + Math.floor(1000 + Math.random() * 9000);
+        saveAccount(guestName, "guest123", "Guest Student", "stress", "⚡");
+        localStorage.setItem("synapse_user", guestName);
+        onLogin(guestName);
+      };
+
+      return (
+        <div style={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 20, background: "linear-gradient(135deg, var(--surface), #EFEBF7)" }}>
+          <div className="card anim-pop" style={{ padding: 36, maxWidth: 460, width: "100%", boxShadow: "var(--sh-lg)" }}>
+
+            {/* Header / Brand */}
+            <div style={{ textAlign: "center", marginBottom: 20 }}>
+              <div style={{ fontSize: 44, marginBottom: 8 }}>⚡</div>
+              <h1 style={{ fontFamily: "var(--fn-d)", fontSize: 26, fontWeight: 800, color: "var(--lav-dark)" }}>Synapse</h1>
+              <p style={{ fontSize: 13, color: "var(--txt2)", marginTop: 4 }}>Student Mental Health & AI Companion</p>
+            </div>
+
+            {/* Auth Mode Toggle Tabs */}
+            <div style={{ display: "flex", gap: 6, padding: 4, background: "var(--surface2)", borderRadius: 14, marginBottom: 20 }}>
+              <button
+                type="button"
+                className={"btn " + (mode === "signin" ? "btn-primary" : "btn-secondary")}
+                style={{ flex: 1, padding: "10px 16px", fontSize: 14 }}
+                onClick={() => { setMode("signin"); setError(""); setSuccessMsg(""); }}
+              >
+                🔑 Sign In
+              </button>
+              <button
+                type="button"
+                className={"btn " + (mode === "signup" ? "btn-primary" : "btn-secondary")}
+                style={{ flex: 1, padding: "10px 16px", fontSize: 14 }}
+                onClick={() => { setMode("signup"); setError(""); setSuccessMsg(""); }}
+              >
+                ✨ Sign Up
+              </button>
+            </div>
+
+            {/* Alert Messages */}
+            {error && (
+              <div style={{ padding: "10px 14px", background: "var(--red-soft)", border: "1px solid #FFA3A3", borderRadius: 10, color: "#9E1C1C", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
+                ⚠️ {error}
+              </div>
+            )}
+            {successMsg && (
+              <div style={{ padding: "10px 14px", background: "var(--mint)", border: "1px solid var(--mint-mid)", borderRadius: 10, color: "#1D6B49", fontSize: 13, fontWeight: 600, marginBottom: 16 }}>
+                {successMsg}
+              </div>
+            )}
+
+            {/* SIGN IN FORM */}
+            {mode === "signin" && (
+              <form onSubmit={handleSignIn}>
+                <div style={{ marginBottom: 14 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 6, letterSpacing: "0.5px" }}>USERNAME</label>
+                  <input
+                    className="inp"
+                    placeholder="Enter your username..."
+                    value={username}
+                    onChange={e => setUsername(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div style={{ marginBottom: 20 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 6, letterSpacing: "0.5px" }}>PASSWORD</label>
+                  <input
+                    type="password"
+                    className="inp"
+                    placeholder="Enter your password..."
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <button type="submit" className="btn btn-primary" style={{ width: "100%", padding: 14, fontSize: 15, marginBottom: 14 }}>
+                  Sign In 🚀
+                </button>
+
+                <div style={{ textAlign: "center" }}>
+                  <span style={{ fontSize: 12, color: "var(--txt3)" }}>Don't have an account? </span>
+                  <button type="button" onClick={() => { setMode("signup"); setError(""); }} style={{ background: "none", border: "none", color: "var(--lav-dark)", fontWeight: 700, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>
+                    Sign Up here
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* SIGN UP FORM */}
+            {mode === "signup" && (
+              <form onSubmit={handleSignUp}>
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>YOUR NAME / NICKNAME</label>
+                  <input
+                    className="inp"
+                    placeholder="e.g. Alex"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                  />
+                </div>
+
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>USERNAME</label>
+                  <input
+                    className="inp"
+                    placeholder="Choose a unique username..."
+                    value={username}
+                    onChange={e => setUsername(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div style={{ display: "flex", gap: 10, marginBottom: 12 }}>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>PASSWORD</label>
+                    <input
+                      type="password"
+                      className="inp"
+                      placeholder="Password..."
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>CONFIRM</label>
+                    <input
+                      type="password"
+                      className="inp"
+                      placeholder="Confirm..."
+                      value={confirmPass}
+                      onChange={e => setConfirmPass(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>CHOOSE AVATAR</label>
+                  <div style={{ display: "flex", gap: 8, justifyContent: "space-between" }}>
+                    {AVATARS.map(a => (
+                      <button
+                        type="button"
+                        key={a}
+                        onClick={() => setAvatar(a)}
+                        style={{
+                          fontSize: 20, padding: 6, borderRadius: 10,
+                          border: avatar === a ? "2px solid var(--lav-dark)" : "1px solid var(--border)",
+                          background: avatar === a ? "var(--lav)" : "var(--surface)",
+                          cursor: "pointer"
+                        }}
+                      >
+                        {a}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: 18 }}>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "var(--txt2)", display: "block", marginBottom: 4 }}>PRIMARY GOAL</label>
+                  <select className="inp" value={goal} onChange={e => setGoal(e.target.value)}>
+                    <option value="stress">Reduce Stress & Anxiety 🌿</option>
+                    <option value="study">Improve Study Focus 📚</option>
+                    <option value="sleep">Better Sleep Hygiene 🌙</option>
+                    <option value="journal">Daily Journaling & Reflection ✍️</option>
+                  </select>
+                </div>
+
+                <button type="submit" className="btn btn-primary" style={{ width: "100%", padding: 14, fontSize: 15, marginBottom: 12 }}>
+                  Create Account ✨
+                </button>
+              </form>
+            )}
+
+            {/* Quick Guest Demo Option */}
+            <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--border)", textAlign: "center" }}>
+              <button
+                type="button"
+                onClick={handleGuestLogin}
+                className="btn btn-secondary"
+                style={{ width: "100%", fontSize: 13 }}
+              >
+                👤 Quick Guest Mode
+              </button>
+            </div>
+
+          </div>
+        </div>
+      );
+    };
+
+    /* ── Streak Widget ── */
+    const StreakWidget = ({ username }) => {
+      const u = getUser(username);
+      return (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div>
+            <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "1px", color: "var(--txt3)", fontWeight: 700 }}>Daily Streak</div>
+            <div style={{ fontSize: 22, fontWeight: 800, fontFamily: "var(--fn-d)", color: "var(--lav-dark)", marginTop: 2 }}>🔥 {u.streak || 1} Days Active</div>
+          </div>
+          <div style={{ background: "var(--surface2)", padding: "8px 14px", borderRadius: 99, fontSize: 13, fontWeight: 600, color: "var(--txt2)" }}>
+            Keep it going! ✨
+          </div>
+        </div>
+      );
+    };
+
+    /* ── Mood Tracker ── */
+    const MoodTracker = ({ username, refresh }) => {
+      const [sel, setSel] = useState(null);
+      const [note, setNote] = useState("");
+      const [saved, setSaved] = useState(false);
+
+      const MOODS = [
+        { emoji: "😊", label: "Happy", val: 5 },
+        { emoji: "🌿", label: "Calm", val: 4 },
+        { emoji: "😐", label: "Neutral", val: 3 },
+        { emoji: "😰", label: "Anxious", val: 2 },
+        { emoji: "😢", label: "Sad", val: 1 },
+      ];
+
+      const handleSave = () => {
+        if (!sel) return;
+        saveMood(username, sel.label, note);
+        setSaved(true);
+        if (refresh) refresh();
+        setTimeout(() => { setSaved(false); setSel(null); setNote(""); }, 1500);
+      };
+
+      return (
+        <div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 18, fontWeight: 700, marginBottom: 12 }}>How are you feeling right now?</h3>
+          <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
+            {MOODS.map(m => (
+              <button
+                key={m.label}
+                onClick={() => setSel(m)}
+                style={{
+                  flex: 1, padding: "12px 8px", borderRadius: 14,
+                  border: sel?.label === m.label ? "2px solid var(--lav-dark)" : "1px solid var(--border)",
+                  background: sel?.label === m.label ? "var(--lav)" : "var(--surface)",
+                  cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4
+                }}
+              >
+                <span style={{ fontSize: 24 }}>{m.emoji}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: "var(--txt1)" }}>{m.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {sel && (
+            <div className="anim-fade-up">
+              <input
+                className="inp"
+                placeholder="Why are you feeling this way? (optional)"
+                value={note}
+                onChange={e => setNote(e.target.value)}
+                style={{ marginBottom: 10 }}
+              />
+              <button className="btn btn-primary" style={{ width: "100%" }} onClick={handleSave}>
+                {saved ? "Logged! ✨" : "Log Mood Entry"}
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ── Mood Analytics Graph ── */
+    const MoodGraph = ({ username }) => {
+      const u = getUser(username);
+      const logs = (u.moodLogs || []).slice(-7);
+      return (
+        <div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Mood Trends (Recent)</h3>
+          {logs.length === 0 ? (
+            <div style={{ fontSize: 13, color: "var(--txt3)", textAlign: "center", padding: 20 }}>No mood logs recorded yet today. Log a mood above!</div>
+          ) : (
+            <div style={{ display: "flex", gap: 8, alignItems: "flex-end", height: 100, paddingTop: 10 }}>
+              {logs.map((l, i) => (
+                <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+                  <div style={{
+                    width: "100%", borderRadius: 6, background: "var(--lav-dark)",
+                    height: (l.mood === 'Happy' ? 5 : l.mood === 'Calm' ? 4 : l.mood === 'Neutral' ? 3 : l.mood === 'Anxious' ? 2 : 1) * 18 + "px",
+                    transition: "height 0.3s"
+                  }} />
+                  <span style={{ fontSize: 10, color: "var(--txt3)" }}>{l.time || (i + 1)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ── Sleep Tracker ── */
+    const SleepTracker = ({ username }) => {
+      const [hrs, setHrs] = useState(7);
+      const [logged, setLogged] = useState(false);
+      const handleLog = () => {
+        saveSleep(username, hrs, "Good");
+        setLogged(true);
+        setTimeout(() => setLogged(false), 1500);
+      };
+      return (
+        <div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 17, fontWeight: 700, marginBottom: 8 }}>Sleep Tracker 🌙</h3>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+            <span style={{ fontSize: 14, fontWeight: 600 }}>Hours: {hrs} hrs</span>
+            <input type="range" min="3" max="12" value={hrs} onChange={e => setHrs(e.target.value)} style={{ flex: 1 }} />
+          </div>
+          <button className="btn btn-secondary" style={{ width: "100%" }} onClick={handleLog}>
+            {logged ? "Sleep Logged! 🌙" : "Log Sleep Duration"}
+          </button>
+        </div>
+      );
+    };
+
+    /* ── Sleep Graph ── */
+    const SleepGraph = ({ username }) => {
+      const u = getUser(username);
+      const logs = (u.sleepLogs || []).slice(-7);
+      return (
+        <div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 17, fontWeight: 700, marginBottom: 10 }}>Sleep Analytics</h3>
+          {logs.length === 0 ? (
+            <div style={{ fontSize: 13, color: "var(--txt3)", textAlign: "center", padding: 16 }}>Log your bedtime to see sleep patterns here.</div>
+          ) : (
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--txt2)" }}>
+              Average Sleep: {(logs.reduce((acc, c) => acc + Number(c.hours), 0) / logs.length).toFixed(1)} hrs / night
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ── Daily Journal ── */
+    const Journal = ({ username }) => {
+      const [text, setText] = useState("");
+      const [title, setTitle] = useState("");
+      const [saved, setSaved] = useState(false);
+
+      const handleSave = () => {
+        if (!text.trim()) return;
+        saveJournal(username, title || "Daily Reflection", text);
+        setSaved(true);
+        setText("");
+        setTitle("");
+        setTimeout(() => setSaved(false), 1500);
+      };
+
+      return (
+        <div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 18, fontWeight: 700, marginBottom: 10 }}>Daily Journal ✍️</h3>
+          <input className="inp" placeholder="Title (optional)" value={title} onChange={e => setTitle(e.target.value)} style={{ marginBottom: 8 }} />
+          <textarea
+            className="inp"
+            rows="3"
+            placeholder="Write out your thoughts, worries, or gratitude..."
+            value={text}
+            onChange={e => setText(e.target.value)}
+            style={{ marginBottom: 10, resize: "vertical" }}
+          />
+          <button className="btn btn-primary" style={{ width: "100%" }} onClick={handleSave}>
+            {saved ? "Saved to Journal! 📖" : "Save Journal Entry"}
+          </button>
+        </div>
+      );
+    };
+
+    /* ── Guided 4-7-8 Breathing Circle ── */
+    const BreathingCircle = () => {
+      const [phase, setPhase] = useState("Inhale");
+      const [timer, setTimer] = useState(4);
+      const [cycles, setCycles] = useState(0);
+      const [active, setActive] = useState(false);
+
+      useEffect(() => {
+        if (!active) return;
+        const interval = setInterval(() => {
+          setTimer(t => {
+            if (t > 1) return t - 1;
+            if (phase === "Inhale") { setPhase("Hold"); return 7; }
+            if (phase === "Hold") { setPhase("Exhale"); return 8; }
+            if (phase === "Exhale") { setPhase("Inhale"); setCycles(c => c + 1); return 4; }
+            return 4;
+          });
+        }, 1000);
+        return () => clearInterval(interval);
+      }, [active, phase]);
+
+      return (
+        <div style={{ textAlign: "center", padding: "20px 0" }}>
+          <div className={active ? "anim-pulse-ring" : ""} style={{
+            width: 140, height: 140, borderRadius: "50%", margin: "0 auto 16px",
+            background: "linear-gradient(135deg, var(--lav-mid), var(--lav-dark))",
+            display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
+            color: "#FFF", boxShadow: "0 0 30px rgba(107,84,181,0.3)"
+          }}>
+            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "var(--fn-d)" }}>{phase}</div>
+            <div style={{ fontSize: 32, fontWeight: 800 }}>{timer}s</div>
+          </div>
+          <div style={{ fontSize: 13, color: "var(--txt2)", marginBottom: 14 }}>Completed Cycles: {cycles}</div>
+          <button className="btn btn-primary" onClick={() => setActive(!active)}>
+            {active ? "Pause Exercise" : "Start 4-7-8 Breathing"}
+          </button>
+        </div>
+      );
+    };
+
+    /* ── 5-4-3-2-1 Sensory Grounding Exercise ── */
+    const GroundingExercise = () => {
+      const [step, setStep] = useState(0);
+      const STEPS = [
+        { count: 5, sense: "Things You See 👁️", desc: "Look around and notice 5 distinct objects in your room." },
+        { count: 4, sense: "Things You Can Touch ✋", desc: "Notice 4 textures or physical feelings (e.g. feet on floor, clothes)." },
+        { count: 3, sense: "Things You Hear 👂", desc: "Listen carefully for 3 ambient sounds around you." },
+        { count: 2, sense: "Things You Smell 👃", desc: "Identify 2 distinct scents or smells in your environment." },
+        { count: 1, sense: "Thing You Taste 👅", desc: "Notice 1 taste in your mouth or take a slow sip of water." }
+      ];
+
+      const current = STEPS[step];
+
+      return (
+        <div style={{ padding: "10px 0", textAlign: "center" }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--lav-dark)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 4 }}>
+            Step {step + 1} of 5
+          </div>
+          <h3 style={{ fontFamily: "var(--fn-d)", fontSize: 20, fontWeight: 800, marginBottom: 8 }}>{current.sense}</h3>
+          <p style={{ fontSize: 14, color: "var(--txt2)", marginBottom: 20, lineHeight: 1.5 }}>{current.desc}</p>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+            {step > 0 && <button className="btn btn-secondary" onClick={() => setStep(step - 1)}>Previous</button>}
+            <button className="btn btn-primary" onClick={() => setStep((step + 1) % STEPS.length)}>
+              {step === 4 ? "Restart Grounding 🔄" : "Next Sense →"}
+            </button>
+          </div>
+        </div>
+      );
+    };
+
+    /* ── Calm & Emergency Hub ── */
+    const Emergency = () => {
+      const [tab, setTab] = useState("helplines");
+      return (
+        <div className="card" style={{ padding: 24 }}>
+          <h2 style={{ fontFamily: "var(--fn-d)", fontSize: 22, fontWeight: 800, marginBottom: 6 }}>Calm & Crisis Space 🕊️</h2>
+          <p style={{ fontSize: 13, color: "var(--txt2)", marginBottom: 16 }}>Guided exercises and immediate 24/7 psychological support resources.</p>
+
+          <div style={{ display: "flex", gap: 8, marginBottom: 20, background: "var(--surface2)", padding: 4, borderRadius: 12 }}>
+            <button className={"btn " + (tab === 'helplines' ? 'btn-primary' : 'btn-secondary')} style={{ flex: 1 }} onClick={() => setTab("helplines")}>📞 Helplines</button>
+            <button className={"btn " + (tab === 'breathing' ? 'btn-primary' : 'btn-secondary')} style={{ flex: 1 }} onClick={() => setTab("breathing")}>🫁 Breathing</button>
+            <button className={"btn " + (tab === 'grounding' ? 'btn-primary' : 'btn-secondary')} style={{ flex: 1 }} onClick={() => setTab("grounding")}>🌱 Grounding</button>
+          </div>
+
+          {tab === "helplines" && (
+            <div>
+              {[
+                { name: "iCall Psychological Support", num: "9152987821", desc: "Confidential counseling" },
+                { name: "AASRA 24/7 Helpline", num: "9820466627", desc: "Available 24/7" },
+                { name: "Vandrevala Foundation", num: "18602662345", desc: "Free 24/7 crisis support" }
+              ].map(h => (
+                <div key={h.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 700 }}>{h.name}</div>
+                    <div style={{ fontSize: 11, color: "var(--txt3)" }}>{h.desc}</div>
+                  </div>
+                  <a href={"tel:" + h.num} className="btn btn-secondary" style={{ padding: "8px 14px", fontSize: 12, textDecoration: "none" }}>📞 {h.num}</a>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {tab === "breathing" && <BreathingCircle />}
+          {tab === "grounding" && <GroundingExercise />}
+        </div>
+      );
+    };
+
+    /* ── Exam & Focus Mode Component ── */
+    const ExamMode = () => {
+      const [focusMins, setFocusMins] = useState(25);
+      const [secLeft, setSecLeft] = useState(25 * 60);
+      const [isRunning, setIsRunning] = useState(false);
+
+      useEffect(() => {
+        if (!isRunning) return;
+        const timer = setInterval(() => {
+          setSecLeft(s => {
+            if (s > 1) return s - 1;
+            setIsRunning(false);
+            return focusMins * 60;
+          });
+        }, 1000);
+        return () => clearInterval(timer);
+      }, [isRunning, focusMins]);
+
+      const formatTime = (s) => {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (sec < 10 ? "0" + sec : sec);
+      };
+
+      return (
+        <div className="card" style={{ padding: 24, textAlign: "center" }}>
+          <div style={{ fontSize: 36, marginBottom: 8 }}>📚</div>
+          <h2 style={{ fontFamily: "var(--fn-d)", fontSize: 22, fontWeight: 800, marginBottom: 6 }}>Pomodoro Study & Focus Mode</h2>
+          <p style={{ fontSize: 13, color: "var(--txt2)", marginBottom: 20 }}>Beat exam stress with 25-minute focus intervals and movement breaks.</p>
+
+          <div style={{ fontSize: 48, fontWeight: 800, fontFamily: "var(--fn-d)", color: "var(--lav-dark)", marginBottom: 20 }}>
+            {formatTime(secLeft)}
+          </div>
+
+          <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+            <button className="btn btn-primary" onClick={() => setIsRunning(!isRunning)}>
+              {isRunning ? "Pause Study Timer" : "Start Focus Session 🚀"}
+            </button>
+            <button className="btn btn-secondary" onClick={() => { setIsRunning(false); setSecLeft(focusMins * 60); }}>
+              Reset Timer
+            </button>
+          </div>
+        </div>
+      );
+    };
+
+    /* ── User Profile Component ── */
+    const Profile = ({ username, onLogout }) => {
+      const u = getUser(username);
+      const accounts = getAccounts();
+      const acc = accounts[username.toLowerCase()] || { name: username, avatar: "👤" };
+
+      return (
+        <div className="card" style={{ padding: 28, textAlign: "center", maxWidth: 480, margin: "0 auto" }}>
+          <div style={{ fontSize: 56, marginBottom: 8 }}>{acc.avatar || "👤"}</div>
+          <h2 style={{ fontFamily: "var(--fn-d)", fontSize: 24, fontWeight: 800, color: "var(--txt1)" }}>{acc.name || username}</h2>
+          <div style={{ fontSize: 13, color: "var(--txt3)", marginBottom: 16 }}>@{username} • Synapse Member</div>
+
+          <div style={{ background: "var(--surface2)", padding: 16, borderRadius: 14, marginBottom: 20, textAlign: "left", display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--txt2)" }}>🔥 Daily Streak: <span style={{ color: "var(--lav-dark)", fontWeight: 800 }}>{u.streak || 1} Days</span></div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--txt2)" }}>📝 Mood Entries Logged: <span style={{ color: "var(--lav-dark)", fontWeight: 800 }}>{u.moodLogs?.length || 0}</span></div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--txt2)" }}>📖 Journal Entries: <span style={{ color: "var(--lav-dark)", fontWeight: 800 }}>{u.journalLogs?.length || 0}</span></div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--txt2)" }}>🌙 Sleep Log Entries: <span style={{ color: "var(--lav-dark)", fontWeight: 800 }}>{u.sleepLogs?.length || 0}</span></div>
+          </div>
+
+          <button className="btn btn-secondary" onClick={onLogout} style={{ width: "100%", color: "#D93838" }}>
+            Logout / Switch Account 🚪
+          </button>
+        </div>
+      );
+    };
+
+    /* ── Chatbot Component with Enhanced Gemini API & Error Reporting ── */
+    const Chatbot = ({ username, onClose }) => {
+      const u0 = getUser(username);
+      const [msgs, setMsgs] = useState(u0?.chatHistory?.length ? u0.chatHistory : [{ role: "assistant", text: "hey… i'm listening 💜 what's on your mind?", ts: Date.now() }]);
+      const [input, setInput] = useState("");
+      const [loading, setLoading] = useState(false);
+      const [geminiKey, setGeminiKey] = useState(() => localStorage.getItem("synapse_gemini_key") || "");
+      const [showKeyModal, setShowKeyModal] = useState(false);
+      const [keyInput, setKeyInput] = useState(geminiKey);
+      const [keyStatusMsg, setKeyStatusMsg] = useState("");
+      const [testingKey, setTestingKey] = useState(false);
+
+      const endRef = useRef(null);
+      useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, loading]);
+
+      const handleSaveKey = () => {
+        const trimmed = keyInput.trim();
+        setGeminiKey(trimmed);
+        localStorage.setItem("synapse_gemini_key", trimmed);
+        setKeyStatusMsg(trimmed ? "✅ Gemini API Key Saved!" : "Cleared key. Switched to Local AI.");
+        setTimeout(() => { setShowKeyModal(false); setKeyStatusMsg(""); }, 1500);
+      };
+
+      const handleTestKey = async () => {
+        setTestingKey(true);
+        setKeyStatusMsg("Testing key with Google Gemini API...");
+        const res = await testGeminiAPIKey(keyInput);
+        setTestingKey(false);
+        if (res.ok) {
+          setKeyStatusMsg(res.message);
+          setGeminiKey(keyInput.trim());
+          localStorage.setItem("synapse_gemini_key", keyInput.trim());
+        } else {
+          setKeyStatusMsg("❌ API Test Failed: " + res.error);
+        }
+      };
+
+      const send = async () => {
+        if (!input.trim() || loading) return;
+        const text = input.trim();
+        const emotion = detectEmotion(text);
+        setInput("");
+
+        const userMsg = { role: "user", text, ts: Date.now() };
+        const next = [...msgs, userMsg];
+        setMsgs(next);
+        setLoading(true);
+
+        if (geminiKey.trim()) {
+          try {
+            const resp = await callGeminiAPI(geminiKey, text, next, emotion, username);
+            const aiMsg = {
+              role: "assistant",
+              text: resp.text,
+              microAction: resp.microAction,
+              modelUsed: resp.modelUsed,
+              ts: Date.now()
+            };
+            const final = [...next, aiMsg];
+            setMsgs(final);
+            updateUser(username, u => { u.chatHistory = final.slice(-30); });
+            setLoading(false);
+            return;
+          } catch (err) {
+            console.warn("Gemini API Error:", err);
+            // Alert user of the API error explicitly in chat!
+            const errorNotice = {
+              role: "assistant",
+              text: `⚠️ Gemini API Error: ${err.message || "Connection failed"}.\n\nPlease check your Gemini Key in Settings (⚙️). Falling back to Local AI for this reply.`,
+              isError: true,
+              ts: Date.now()
+            };
+            setMsgs(prev => [...prev, errorNotice]);
+          }
+        }
+
+        setTimeout(() => {
+          const resp = generateSynapseAIResponse(text, emotion, username);
+          const aiMsg = { role: "assistant", text: resp.text, microAction: resp.microAction, ts: Date.now() };
+          setMsgs(prev => {
+            const final = [...prev, aiMsg];
+            updateUser(username, u => { u.chatHistory = final.slice(-30); });
+            return final;
+          });
+          setLoading(false);
+        }, 500);
+      };
+
+      return (
+        <div style={{
+          position: "fixed", inset: 0, zIndex: 9999,
+          background: "rgba(10,7,20,0.72)", backdropFilter: "blur(12px)",
+          display: "flex", justifyContent: "center", alignItems: "center", padding: 16
+        }}>
+          <div className="anim-pop" style={{
+            width: "100%", maxWidth: 520, height: "88vh", maxHeight: 680,
+            background: "#100C1E", borderRadius: 24, border: "1px solid rgba(155,135,212,0.25)",
+            boxShadow: "0 24px 64px rgba(0,0,0,0.6)", display: "flex", flexDirection: "column",
+            overflow: "hidden", color: "#F8F5FF"
+          }}>
+            {/* Header */}
+            <div style={{
+              padding: "16px 20px", background: "#16102A", borderBottom: "1px solid rgba(155,135,212,0.14)",
+              display: "flex", justifyContent: "space-between", alignItems: "center"
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg, var(--lav-dark), #9B87D4)", display: "flex", justifyContent: "center", alignItems: "center", fontSize: 18 }}>💜</div>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 700, fontFamily: "var(--fn-d)", display: "flex", alignItems: "center", gap: 6 }}>
+                    Synapse AI
+                    <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 99, background: geminiKey ? "rgba(92,173,138,0.2)" : "rgba(155,135,212,0.2)", color: geminiKey ? "#5CAD8A" : "var(--lav-mid)", fontWeight: 600 }}>
+                      {geminiKey ? "✨ Gemini Live AI" : "⚡ Local AI"}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: 11, color: "rgba(248,245,255,0.5)" }}>
+                    {geminiKey ? "Connected to Google Gemini API" : "Safe • Empathetic • 24/7 Support"}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", gap: 6 }}>
+                <button onClick={() => setShowKeyModal(!showKeyModal)} style={{ background: geminiKey ? "rgba(92,173,138,0.15)" : "rgba(255,255,255,0.08)", border: "none", color: geminiKey ? "#5CAD8A" : "#FFF", borderRadius: 10, padding: "6px 11px", fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                  ⚙️ {geminiKey ? "Gemini Key" : "Add Gemini Key"}
+                </button>
+                <button onClick={onClose} style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "#FFF", width: 30, height: 30, borderRadius: "50%", cursor: "pointer" }}>✕</button>
+              </div>
+            </div>
+
+            {/* Key Settings Drawer */}
+            {showKeyModal && (
+              <div style={{ padding: 14, background: "#1A1333", borderBottom: "1px solid rgba(155,135,212,0.2)", animation: "slideDown 0.25s ease" }}>
+                <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 4, color: "var(--lav-mid)" }}>✨ Connect Google Gemini API</div>
+                <div style={{ fontSize: 11, color: "rgba(248,245,255,0.6)", marginBottom: 8 }}>Enter your API Key from Google AI Studio. Saved locally in your browser.</div>
+                <div style={{ display: "flex", gap: 6, marginBottom: 6 }}>
+                  <input
+                    type="password"
+                    placeholder="AIzaSy..."
+                    value={keyInput}
+                    onChange={e => setKeyInput(e.target.value)}
+                    style={{ flex: 1, padding: "8px 12px", background: "#100C1E", border: "1px solid rgba(155,135,212,0.3)", borderRadius: 8, color: "#FFF", fontSize: 12, outline: "none" }}
+                  />
+                  <button onClick={handleTestKey} disabled={testingKey} style={{ background: "rgba(255,255,255,0.1)", color: "#FFF", border: "none", borderRadius: 8, padding: "8px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+                    {testingKey ? "Testing..." : "Test Key"}
+                  </button>
+                  <button onClick={handleSaveKey} style={{ background: "var(--lav-dark)", color: "#FFF", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>Save</button>
+                </div>
+                {keyStatusMsg && (
+                  <div style={{ fontSize: 11, color: keyStatusMsg.includes("❌") ? "#FF6B6B" : "#5CAD8A", fontWeight: 600, marginTop: 4 }}>
+                    {keyStatusMsg}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Messages */}
+            <div style={{ flex: 1, overflowY: "auto", padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
+              {msgs.map((m, i) => (
+                <div key={i} style={{ display: "flex", justifyContent: m.role === "user" ? "flex-end" : "flex-start" }}>
+                  <div style={{
+                    maxWidth: "85%", padding: "12px 16px", borderRadius: 18,
+                    background: m.isError ? "rgba(255,85,85,0.15)" : m.role === "user" ? "linear-gradient(135deg, var(--lav-dark), var(--lav-xdark))" : "#1E1832",
+                    border: m.isError ? "1px solid #FF5555" : "none",
+                    color: "#F8F5FF", fontSize: 13.5, lineHeight: 1.55, whiteSpace: "pre-wrap"
+                  }}>
+                    {m.text}
+                    {m.modelUsed && (
+                      <div style={{ marginTop: 6, fontSize: 10, color: "#5CAD8A", fontWeight: 600 }}>
+                        ✨ Powered by {m.modelUsed}
+                      </div>
+                    )}
+                    {m.microAction && (
+                      <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.1)", fontSize: 11, color: "var(--lav-mid)", fontWeight: 600 }}>
+                        💡 {m.microAction}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {loading && <div style={{ fontSize: 12, color: "var(--lav-mid)", padding: 8 }}>Synapse AI is thinking ✨...</div>}
+              <div ref={endRef} />
+            </div>
+
+            {/* Input Bar */}
+            <div style={{ padding: 14, background: "#16102A", borderTop: "1px solid rgba(155,135,212,0.14)", display: "flex", gap: 10 }}>
+              <input
+                type="text"
+                placeholder={geminiKey ? "Ask Gemini Real AI..." : "Share what's on your mind..."}
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => e.key === "Enter" && send()}
+                style={{ flex: 1, padding: "12px 16px", background: "#100C1E", border: "1px solid rgba(155,135,212,0.2)", borderRadius: 14, color: "#F8F5FF", fontSize: 13.5, outline: "none" }}
+              />
+              <button onClick={send} disabled={!input.trim() || loading} style={{ background: input.trim() && !loading ? "var(--lav-dark)" : "rgba(255,255,255,0.1)", color: "#FFF", border: "none", borderRadius: 14, padding: "12px 18px", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Send</button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ── Main App Container ── */
+    const MainApp = ({ username, onLogout }) => {
+      const [tab, setTab] = useState("home");
+      const [showChat, setShowChat] = useState(false);
+      const accounts = getAccounts();
+      const acc = accounts[username.toLowerCase()] || { avatar: "👤", name: username };
+
+      return (
+        <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+          {/* Top Bar */}
+          <header style={{ background: "#FFFFFF", borderBottom: "1px solid var(--border)", padding: "14px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ fontSize: 24 }}>⚡</div>
+              <div style={{ fontFamily: "var(--fn-d)", fontSize: 20, fontWeight: 800, color: "var(--lav-dark)" }}>Synapse</div>
+            </div>
+
+            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <button className={"btn " + (tab === 'home' ? 'btn-primary' : 'btn-secondary')} onClick={() => setTab("home")}>🏠 Home</button>
+              <button className={"btn " + (tab === 'calm' ? 'btn-primary' : 'btn-secondary')} onClick={() => setTab("calm")}>🕊️ Calm</button>
+              <button className={"btn " + (tab === 'study' ? 'btn-primary' : 'btn-secondary')} onClick={() => setTab("study")}>📚 Focus</button>
+              <button className={"btn " + (tab === 'profile' ? 'btn-primary' : 'btn-secondary')} onClick={() => setTab("profile")}>
+                {acc.avatar || "👤"} {acc.name || username}
+              </button>
+            </div>
+          </header>
+
+          {/* Body Content */}
+          <main className="app-container">
+            {tab === "home" && (
+              <div className="dashboard-grid">
+                <div className="grid-column">
+                  <div className="card" style={{ padding: 20 }}><StreakWidget username={username} /></div>
+                  <div className="card" style={{ padding: 20 }}><MoodTracker username={username} /></div>
+                  <div className="card" style={{ padding: 20 }}><MoodGraph username={username} /></div>
+                </div>
+
+                <div className="grid-column">
+                  <div className="card" style={{ padding: 20 }}><Journal username={username} /></div>
+                  <div className="card" style={{ padding: 20 }}><SleepTracker username={username} /></div>
+                  <div className="card" style={{ padding: 20 }}><SleepGraph username={username} /></div>
+                </div>
+              </div>
+            )}
+
+            {tab === "calm" && <Emergency />}
+            {tab === "study" && <ExamMode />}
+            {tab === "profile" && <Profile username={username} onLogout={onLogout} />}
+          </main>
+
+          {/* Floating AI Chat Assistant Button */}
+          {!showChat && (
+            <button
+              onClick={() => setShowChat(true)}
+              style={{
+                position: "fixed", bottom: 24, right: 24,
+                background: "linear-gradient(135deg, var(--lav-dark), var(--lav-xdark))",
+                color: "#FFFFFF", border: "none", borderRadius: 99, padding: "14px 22px",
+                fontSize: 14, fontWeight: 700, fontFamily: "var(--fn-b)", cursor: "pointer",
+                boxShadow: "0 8px 28px rgba(107,84,181,0.4)", display: "flex", alignItems: "center", gap: 8,
+                zIndex: 999, animation: "glowPulse 3s infinite ease-in-out"
+              }}
+            >
+              <span style={{ fontSize: 18 }}>💜</span>
+              <span>Chat with Synapse AI</span>
+            </button>
+          )}
+
+          {showChat && <Chatbot username={username} onClose={() => setShowChat(false)} />}
+        </div>
+      );
+    };
+
+    /* ── App Root Entry ── */
+    const App = () => {
+      const [username, setUsername] = useState(() => localStorage.getItem("synapse_user") || "");
+
+      const handleLogin = (user) => {
+        setUsername(user);
+        localStorage.setItem("synapse_user", user);
+      };
+
+      const handleLogout = () => {
+        localStorage.removeItem("synapse_user");
+        setUsername("");
+      };
+
+      if (!username) return <AuthScreen onLogin={handleLogin} />;
+      return <MainApp username={username} onLogout={handleLogout} />;
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+
+</html>
